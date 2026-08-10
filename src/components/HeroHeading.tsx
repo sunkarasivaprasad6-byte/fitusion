@@ -1,0 +1,62 @@
+import { motion, useTransform, MotionValue } from 'motion/react';
+import { useMouseParallax } from './MouseParallaxContext';
+import { useIsMobile } from '../hooks/useIsMobile';
+
+export default function HeroHeading({ scrollYProgress }: { scrollYProgress?: MotionValue<number> }) {
+  const { mouseX, mouseY, reducedMotion } = useMouseParallax();
+  const isMobile = useIsMobile();
+
+  const parallaxX = useTransform(mouseX, [-1, 1], [-3, 3]);
+  const parallaxY = useTransform(mouseY, [-1, 1], [-2, 2]);
+
+  const scrollY = useTransform(scrollYProgress || mouseX, [0, 1], [0, reducedMotion ? 0 : (isMobile ? -45 : -100)]);
+  const scrollOpacity = useTransform(scrollYProgress || mouseX, [0, 0.8], [1, 0]);
+
+  return (
+    <motion.div 
+      className="relative md:absolute md:inset-0 flex items-start pt-[120px] md:pt-[140px] justify-center pointer-events-none z-10 px-4"
+      style={reducedMotion || !scrollYProgress ? {} : { y: scrollY, opacity: scrollOpacity }}
+    >
+      <motion.h1 
+        className="font-syne font-bold text-center leading-[0.92] tracking-[-0.045em] md:tracking-[-0.05em] flex flex-col items-center max-w-[95vw] md:max-w-[1180px] mx-auto w-full"
+        initial={{ opacity: 0, y: 35 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.25 }}
+        style={reducedMotion ? {} : { x: parallaxX, y: parallaxY }}
+      >
+        <span className="block text-[clamp(42px,11vw,64px)] md:text-[clamp(56px,5.8vw,100px)] text-[#F3F6D8]">
+          Sculpt <span className="text-[#C7F000]/30">Your</span> Body.
+        </span>
+        <span className="block text-[clamp(42px,11vw,64px)] md:text-[clamp(56px,5.8vw,100px)] text-[#F3F6D8] md:ml-[1.5em]">
+          Elevate <span className="text-[#C7F000]/30">Your</span> Spirit
+        </span>
+      </motion.h1>
+      
+      {/* Side decorative text */}
+      <motion.div 
+        className="absolute left-[32px] top-1/2 -translate-y-1/2 hidden lg:flex flex-col gap-6 text-[#858878] font-syne text-[10px] font-bold tracking-[0.35em] uppercase opacity-20"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 0.2 }}
+        transition={{ duration: 1, delay: 0.5 }}
+      >
+        <span>P</span>
+        <span>R</span>
+        <span>E</span>
+        <span>V</span>
+      </motion.div>
+      
+      <motion.div 
+        className="absolute right-[32px] top-1/2 -translate-y-1/2 hidden lg:flex flex-col gap-6 text-[#858878] font-syne text-[10px] font-bold tracking-[0.35em] uppercase opacity-20"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 0.2 }}
+        transition={{ duration: 1, delay: 0.5 }}
+      >
+        <span>N</span>
+        <span>E</span>
+        <span>X</span>
+        <span>T</span>
+      </motion.div>
+    </motion.div>
+  );
+}
+
