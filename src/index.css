@@ -77,16 +77,18 @@
 
 /* Mobile-only hero composition. Desktop rules above remain unchanged. */
 @media (max-width: 767px) {
+  /* Keep the mobile hero as a deliberate vertical composition:
+     heading -> subtitle -> 2x2 stats -> athlete -> social proof -> CTA. */
   .stat-card {
-    width: 78px;
-    height: 58px;
+    width: 140px;
+    height: 56px;
     border-radius: 14px;
   }
 
-  .stat-hours { left: 7%; top: 43%; }
-  .stat-poses { right: 7%; top: 43%; }
-  .stat-kcal { left: 7%; top: 55%; }
-  .stat-sets { right: 7%; top: 55%; }
+  .stat-hours { left: 7%; top: 39%; }
+  .stat-poses { right: 7%; top: 39%; }
+  .stat-kcal { left: 7%; top: 49%; }
+  .stat-sets { right: 7%; top: 49%; }
 
   .stat-card svg {
     width: 22px;
@@ -96,12 +98,12 @@
 
 @media (max-width: 390px) {
   .stat-card {
-    width: 70px;
-    height: 56px;
+    width: 128px;
+    height: 54px;
   }
 
-  .stat-hours { left: 5%; }
-  .stat-poses { right: 5%; }
-  .stat-kcal { left: 5%; }
-  .stat-sets { right: 5%; }
+  .stat-hours { left: 6%; }
+  .stat-poses { right: 6%; }
+  .stat-kcal { left: 6%; }
+  .stat-sets { right: 6%; }
 }
