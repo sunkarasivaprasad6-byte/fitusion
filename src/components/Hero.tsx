@@ -24,22 +24,21 @@ export default function Hero() {
     <>
       <MouseParallaxProvider>
         <section ref={containerRef} className="relative w-full h-[150vh] bg-[#080909] selection:bg-[#C7F000] selection:text-[#080909]">
-          <div className="sticky top-0 w-full h-[100svh] overflow-hidden flex flex-col">
+          <div className="sticky top-0 w-full h-[100svh] overflow-hidden flex flex-col hero-sticky">
             <Navbar />
-            
-            <motion.main 
+
+            <motion.main
               className="relative flex-1 w-full h-full flex flex-col md:block pointer-events-none transform-gpu origin-top"
               style={{ scale: heroScale, opacity: heroOpacity }}
             >
-              {/* Background Subtle Gradient Glow */}
-              <motion.div 
+              <motion.div
                 className="absolute inset-0 pointer-events-none -z-10"
-                style={{ 
+                style={{
                   background: 'radial-gradient(circle at 50% 48%, rgba(199, 240, 0, 0.06), transparent 38%)',
                   y: backgroundY
                 }}
               />
-              
+
               <HeroHeading scrollYProgress={scrollYProgress} />
               <Athlete scrollYProgress={scrollYProgress} />
               <FloatingStats scrollYProgress={scrollYProgress} />
@@ -49,9 +48,8 @@ export default function Hero() {
                 <HeroCTA scrollYProgress={scrollYProgress} />
               </div>
 
-              {/* Scroll Indicator */}
-              <motion.div 
-                className="absolute bottom-6 md:bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 md:gap-1.5 text-[#858878] opacity-50 z-40 pointer-events-none"
+              <motion.div
+                className="absolute bottom-6 md:bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 md:gap-1.5 text-[#858878] opacity-50 z-40 pointer-events-none hero-scroll-indicator"
                 style={{ opacity: scrollIndicatorOpacity }}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
