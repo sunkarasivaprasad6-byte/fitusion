@@ -17,7 +17,7 @@ export default function Navbar() {
   return (
     <>
       <motion.nav
-        className={`fixed top-0 left-0 right-0 z-[100] h-[72px] md:h-[90px] flex items-center justify-between px-5 lg:px-12 xl:px-24 pointer-events-auto transition-colors duration-300 ${isScrolled ? 'bg-[#080909]/90 backdrop-blur-md border-b border-white/5' : 'bg-transparent'}`}
+        className={`fixed top-0 left-0 right-0 z-[100] h-[88px] md:h-[90px] flex items-center justify-between px-7 lg:px-12 xl:px-24 pointer-events-auto transition-colors duration-300 ${isScrolled ? 'bg-[#080909]/90 backdrop-blur-md border-b border-white/5' : 'bg-transparent'}`}
         initial={{ opacity: 0, y: 15 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
@@ -26,14 +26,14 @@ export default function Navbar() {
           type="button"
           aria-label="Go to homepage"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="flex items-center gap-2 cursor-pointer group w-auto md:w-[150px] bg-transparent border-none p-0 focus:outline-none"
+          className="flex items-center gap-3 cursor-pointer group w-auto md:w-[150px] bg-transparent border-none p-0 focus:outline-none"
         >
-          <div className="relative w-7 h-5 md:w-7 md:h-5 flex flex-col justify-between">
-            <div className="h-[3px] w-full bg-[#C7F000] rounded-full"></div>
-            <div className="h-[3px] w-full bg-[#C7F000] rounded-full -ml-1.5"></div>
-            <div className="h-[3px] w-3/4 bg-[#C7F000] rounded-full -ml-0.5"></div>
+          <div className="relative w-10 h-7 md:w-7 md:h-5 flex flex-col justify-between">
+            <div className="h-[4px] md:h-[3px] w-full bg-[#C7F000] rounded-full"></div>
+            <div className="h-[4px] md:h-[3px] w-full bg-[#C7F000] rounded-full -ml-2 md:-ml-1.5"></div>
+            <div className="h-[4px] md:h-[3px] w-3/4 bg-[#C7F000] rounded-full -ml-0.5"></div>
           </div>
-          <span className="text-[22px] md:text-[20px] font-extrabold tracking-tight text-[#C7F000]">FiTusion</span>
+          <span className="text-[27px] md:text-[20px] font-extrabold tracking-tight text-[#C7F000]">FiTusion</span>
         </button>
 
         <div className="hidden lg:flex items-center gap-10 xl:gap-14 text-[13px] font-semibold tracking-wide text-[#858878]">
@@ -51,9 +51,9 @@ export default function Navbar() {
 
         <div className="lg:hidden flex items-center">
           <button type="button" onClick={() => setMobileMenuOpen(true)} className="text-[#F3F6D8] p-1 focus:outline-none" aria-label="Open menu">
-            <div className="w-8 h-[3px] bg-current mb-2 rounded-full"></div>
-            <div className="w-8 h-[3px] bg-current mb-2 rounded-full"></div>
-            <div className="w-6 h-[3px] bg-current rounded-full ml-auto"></div>
+            <div className="w-10 h-[4px] bg-current mb-2.5 rounded-full"></div>
+            <div className="w-10 h-[4px] bg-current mb-2.5 rounded-full"></div>
+            <div className="w-7 h-[4px] bg-current rounded-full ml-auto"></div>
           </button>
         </div>
       </motion.nav>
