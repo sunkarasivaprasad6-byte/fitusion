@@ -73,39 +73,30 @@
   .stat-sets { right: 21%; top: 67%; }
 }
 
-/* Mobile hero: deliberately composed like the approved reference.
-   Desktop rules above are not changed by this block. */
+/* Mobile-only hero composition. Desktop styles above remain unchanged. */
 @media (max-width: 767px) {
   .hero-sticky { min-height: 100svh; }
 
   .hero-heading {
-    padding-top: 92px;
+    padding-top: 94px;
+    padding-left: 12px;
+    padding-right: 12px;
   }
 
   .hero-heading h1 {
     max-width: 100%;
   }
 
-  .hero-heading h1 > span:first-child {
-    position: relative;
-  }
-
-  .hero-heading h1 > span:first-child::before {
-    content: 'FITNESS FOR A BETTER YOU';
+  .hero-heading h1 > span.md\:hidden {
     display: block;
-    margin: 0 auto 14px;
-    color: #858878;
-    font-family: var(--font-inter);
+    margin-bottom: 16px;
     font-size: 9px;
     line-height: 1;
-    font-weight: 500;
     letter-spacing: 0.38em;
-    text-transform: uppercase;
-    white-space: nowrap;
   }
 
-  .hero-heading h1 > span {
-    font-size: clamp(42px, 11.5vw, 54px);
+  .hero-heading h1 > span:not(.md\:hidden):not(:first-child) {
+    font-size: clamp(43px, 11.8vw, 58px);
     line-height: 0.91;
   }
 
@@ -125,10 +116,11 @@
     padding: 0 16px;
   }
 
-  .stat-hours { left: 9%; top: 38%; }
-  .stat-poses { right: 9%; top: 38%; }
-  .stat-kcal { left: 9%; top: 49%; }
-  .stat-sets { right: 9%; top: 49%; }
+  /* Stats sit below the heading, with the athlete starting behind them. */
+  .stat-hours { left: 9%; top: 56%; }
+  .stat-poses { right: 9%; top: 56%; }
+  .stat-kcal { left: 9%; top: 68%; }
+  .stat-sets { right: 9%; top: 68%; }
 
   .stat-card-inner {
     flex-direction: row;
@@ -161,17 +153,19 @@
     line-height: 1;
   }
 
+  .hero-athlete {
+    bottom: 54px;
+    height: 76vh;
+    width: 145vw;
+    max-width: none;
+  }
+
   .hero-social-proof {
     left: 28px;
     bottom: 92px;
     transform: none;
     scale: 1;
-  }
-
-  .hero-athlete {
-    bottom: 74px;
-    height: 56vh;
-    width: 100vw;
+    z-index: 35;
   }
 
   .hero-cta {
@@ -180,6 +174,7 @@
     bottom: 20px;
     transform: none;
     scale: 1;
+    z-index: 50;
   }
 
   .hero-cta a {
@@ -191,19 +186,21 @@
   .hero-scroll-indicator {
     bottom: 5px;
     transform: translateX(-50%);
+    z-index: 55;
   }
 }
 
 @media (max-width: 390px) {
-  .hero-heading { padding-top: 88px; }
-  .hero-heading h1 > span { font-size: clamp(39px, 11vw, 50px); }
+  .hero-heading { padding-top: 90px; }
+  .hero-heading h1 > span:not(.md\:hidden):not(:first-child) {
+    font-size: clamp(40px, 11.2vw, 52px);
+  }
 
   .stat-card {
     width: calc(50% - 14px);
     max-width: 165px;
     height: 76px;
     padding: 0 12px;
-    gap: 10px;
   }
 
   .stat-hours { left: 7%; }
@@ -216,7 +213,7 @@
   .stat-card .stat-value { font-size: 22px; }
   .stat-card .stat-label { font-size: 9px; }
 
-  .hero-athlete { height: 53vh; bottom: 72px; }
+  .hero-athlete { height: 72vh; bottom: 54px; width: 150vw; }
   .hero-social-proof { left: 20px; bottom: 86px; }
   .hero-cta { left: 16px; right: 16px; bottom: 18px; }
 }
