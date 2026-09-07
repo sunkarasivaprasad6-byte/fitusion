@@ -27,6 +27,9 @@ export default function HeroHeading({ scrollYProgress }: { scrollYProgress?: Mot
         <span className="hidden md:block mb-5 text-[10px] font-medium tracking-[0.45em] uppercase text-[#858878]">
           Fitness for a better you
         </span>
+        <span className="md:hidden mb-5 text-[9px] font-medium tracking-[0.38em] uppercase leading-none text-[#858878] whitespace-nowrap">
+          Fitness for a better you
+        </span>
         <span className="block text-[clamp(40px,11vw,58px)] md:text-[clamp(56px,5.8vw,100px)] text-[#F3F6D8]">
           Sculpt <span className="text-[#C7F000] md:text-[#C7F000]/30">Your</span> Body.
         </span>
