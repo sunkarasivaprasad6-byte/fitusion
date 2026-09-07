@@ -10,12 +10,12 @@ export default function HeroCTA({ scrollYProgress }: { scrollYProgress?: MotionV
   const scrollOpacity = useTransform(scrollYProgress || mouseX, [0, 0.8], [1, 0]);
 
   return (
-    <motion.div 
+    <motion.div
       className="absolute inset-0 pointer-events-none"
       style={reducedMotion || !scrollYProgress ? {} : { y: scrollY, opacity: scrollOpacity }}
     >
-      <motion.div 
-        className="absolute left-6 right-6 bottom-4 md:left-auto md:right-[48px] md:bottom-[38px] z-40 scale-[0.9] md:scale-100 origin-bottom-right pointer-events-auto"
+      <motion.div
+        className="absolute left-6 right-6 bottom-4 md:left-auto md:right-[48px] md:bottom-[38px] z-40 scale-[0.9] md:scale-100 origin-bottom-right pointer-events-auto hero-cta"
         initial={{ opacity: 0, y: 15, scale: 0.96 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.7, delay: 1.05, ease: [0.16, 1, 0.3, 1] }}
