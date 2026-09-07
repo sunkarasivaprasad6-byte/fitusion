@@ -15,19 +15,19 @@ export default function HeroCTA({ scrollYProgress }: { scrollYProgress?: MotionV
       style={reducedMotion || !scrollYProgress ? {} : { y: scrollY, opacity: scrollOpacity }}
     >
       <motion.div 
-        className="absolute right-6 md:right-[48px] bottom-6 md:bottom-[38px] z-40 scale-[0.9] md:scale-100 origin-bottom-right pointer-events-auto"
+        className="absolute left-6 right-6 bottom-4 md:left-auto md:right-[48px] md:bottom-[38px] z-40 scale-[0.9] md:scale-100 origin-bottom-right pointer-events-auto"
         initial={{ opacity: 0, y: 15, scale: 0.96 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.7, delay: 1.05, ease: [0.16, 1, 0.3, 1] }}
       >
-      <a href="#about" className="group relative flex items-center gap-2 px-8 py-[18px] bg-[#C7F000] text-[#080909] rounded-full font-bold text-[14px] uppercase tracking-[0.1em] overflow-hidden transition-all duration-300 hover:-translate-y-[3px] hover:shadow-[0_4px_25px_rgba(199,240,0,0.25)]">
-        <span className="relative z-10">Let's Start</span>
-        <div className="relative z-10 flex -space-x-3 ml-1 transition-transform duration-300 group-hover:translate-x-[5px]">
-          <ChevronRight size={16} strokeWidth={3} className="opacity-40" />
-          <ChevronRight size={16} strokeWidth={3} className="opacity-70" />
-          <ChevronRight size={16} strokeWidth={3} />
-        </div>
-      </a>
+        <a href="#about" className="group relative flex w-full items-center justify-center gap-2 px-8 py-[18px] bg-[#C7F000] text-[#080909] rounded-full font-bold text-[14px] uppercase tracking-[0.1em] overflow-hidden transition-all duration-300 hover:-translate-y-[3px] hover:shadow-[0_4px_25px_rgba(199,240,0,0.25)]">
+          <span className="relative z-10">Let's Start</span>
+          <div className="relative z-10 flex -space-x-3 ml-1 transition-transform duration-300 group-hover:translate-x-[5px]">
+            <ChevronRight size={16} strokeWidth={3} className="opacity-40" />
+            <ChevronRight size={16} strokeWidth={3} className="opacity-70" />
+            <ChevronRight size={16} strokeWidth={3} />
+          </div>
+        </a>
       </motion.div>
     </motion.div>
   );
