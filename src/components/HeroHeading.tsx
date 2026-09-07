@@ -24,18 +24,27 @@ export default function HeroHeading({ scrollYProgress }: { scrollYProgress?: Mot
         transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.25 }}
         style={reducedMotion ? {} : { x: parallaxX, y: parallaxY }}
       >
-        <span className="hidden md:block mb-5 text-[10px] font-medium tracking-[0.45em] uppercase text-[#858878]">
+        <span className="mb-5 text-[10px] font-medium tracking-[0.45em] uppercase text-[#858878] md:block hidden">
           Fitness for a better you
         </span>
-        <span className="md:hidden mb-5 text-[9px] font-medium tracking-[0.38em] uppercase leading-none text-[#858878] whitespace-nowrap">
+        <span className="mb-5 text-[9px] font-medium tracking-[0.38em] uppercase leading-none text-[#858878] whitespace-nowrap md:hidden">
           Fitness for a better you
         </span>
-        <span className="block text-[clamp(40px,11vw,58px)] md:text-[clamp(56px,5.8vw,100px)] text-[#F3F6D8]">
-          Sculpt <span className="text-[#C7F000] md:text-[#C7F000]/30">Your</span> Body.
+
+        <span className="hidden md:block text-[clamp(56px,5.8vw,100px)] text-[#F3F6D8]">
+          Sculpt <span className="text-[#C7F000]/30">Your</span> Body.
         </span>
-        <span className="block text-[clamp(40px,11vw,58px)] md:text-[clamp(56px,5.8vw,100px)] text-[#F3F6D8] md:ml-[1.5em]">
-          Elevate <span className="text-[#C7F000] md:text-[#C7F000]/30">Your</span> Spirit
+        <span className="hidden md:block text-[clamp(56px,5.8vw,100px)] text-[#F3F6D8] md:ml-[1.5em]">
+          Elevate <span className="text-[#C7F000]/30">Your</span> Spirit
         </span>
+
+        <span className="md:hidden mobile-hero-title text-[#F3F6D8]">
+          <span>Sculpt <em>Your</em></span>
+          <span>Body.</span>
+          <span>Elevate <em>Your</em></span>
+          <span>Spirit.</span>
+        </span>
+
         <p className="mt-4 max-w-[340px] text-[14px] leading-[1.35] font-inter font-medium tracking-wide text-[#D7DAC8] md:hidden">
           Train smarter. Get stronger. Live better.
         </p>
