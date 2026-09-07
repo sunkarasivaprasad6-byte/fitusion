@@ -20,7 +20,7 @@ export default function HeroCTA({ scrollYProgress }: { scrollYProgress?: MotionV
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.7, delay: 1.05, ease: [0.16, 1, 0.3, 1] }}
       >
-        <a href="#about" className="group relative flex w-full items-center justify-center gap-2 px-8 py-[18px] bg-[#C7F000] text-[#080909] rounded-full font-bold text-[14px] uppercase tracking-[0.1em] overflow-hidden transition-all duration-300 hover:-translate-y-[3px] hover:shadow-[0_4px_25px_rgba(199,240,0,0.25)]">
+        <a href="#about" className="group relative flex w-full md:w-auto items-center justify-center gap-2 px-8 py-[18px] bg-[#C7F000] text-[#080909] rounded-full font-bold text-[14px] uppercase tracking-[0.1em] overflow-hidden transition-all duration-300 hover:-translate-y-[3px] hover:shadow-[0_4px_25px_rgba(199,240,0,0.25)]">
           <span className="relative z-10">Let's Start</span>
           <div className="relative z-10 flex -space-x-3 ml-1 transition-transform duration-300 group-hover:translate-x-[5px]">
             <ChevronRight size={16} strokeWidth={3} className="opacity-40" />
