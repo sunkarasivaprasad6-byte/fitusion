@@ -17,9 +17,8 @@ export default function Athlete({ scrollYProgress }: { scrollYProgress?: MotionV
       className="absolute inset-0 flex items-end justify-center pointer-events-none z-20 overflow-hidden md:overflow-visible"
       style={reducedMotion || !scrollYProgress ? {} : { y: scrollY }}
     >
-      {/* Entrance Animation */}
       <motion.div 
-        className="absolute bottom-[100px] md:bottom-0 left-1/2 w-full md:w-auto h-[50vh] sm:h-[55vh] md:h-[88vh] max-h-[920px] flex justify-center items-end"
+        className="absolute bottom-[108px] md:bottom-0 left-1/2 w-[92vw] md:w-auto h-[42vh] sm:h-[46vh] md:h-[88vh] max-h-[920px] flex justify-center items-end"
         initial={{ opacity: 0, x: "-50%", y: 40, scale: 0.96 }}
         animate={{ opacity: 1, x: "-50%", y: 0, scale: 1 }}
         transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.45 }}
@@ -28,7 +27,6 @@ export default function Athlete({ scrollYProgress }: { scrollYProgress?: MotionV
           y: reducedMotion ? 0 : parallaxY
         }}
       >
-        {/* Floating Animation */}
         <motion.div
           animate={reducedMotion ? {} : { y: [0, -4, 0] }}
           transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
@@ -44,4 +42,3 @@ export default function Athlete({ scrollYProgress }: { scrollYProgress?: MotionV
     </motion.div>
   );
 }
-
